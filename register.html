@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | LEGOSTORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="main-header" style="border-bottom: 1px solid #eaeaea;">
+        <div class="container header-container" style="justify-content: center;">
+            <div class="logo">
+                <h2 style="display: flex; align-items: center; color: #002366; font-size: 24px; margin: 0;">
+                    <img src="image/Heart-lego.ico" alt="Logo Icon"
+                        style="width: 28px; height: 28px; object-fit: contain; margin-right: 8px;">
+                    <span style="color: #e3000f;">LEGO</span>STORE
+                </h2>
+            </div>
+        </div>
+    </header>
+
+    <main class="mk-auth-wrapper">
+        <div class="mk-auth-container register-form">
+            <h1 class="mk-auth-title" style="margin-bottom: 20px;">Member Registration</h1>
+
+            <form id="form-register">
+                <div class="mk-row-2">
+                    <div class="mk-form-group mk-col">
+                        <label>First Name <span>*</span></label>
+                        <input type="text" id="reg-firstname" class="mk-form-control" required>
+                    </div>
+                    <div class="mk-form-group mk-col">
+                        <label>Last Name <span>*</span></label>
+                        <input type="text" id="reg-lastname" class="mk-form-control" required>
+                    </div>
+                </div>
+
+                <div class="mk-form-group">
+                    <label>Phone Number <span>*</span></label>
+                    <input type="text" class="mk-form-control" placeholder="+84" required>
+                    <span class="mk-text-note">This phone number is used for OTP and reward points.</span>
+                </div>
+
+                <div class="mk-form-group">
+                    <label>Gender <span>*</span></label>
+                    <select class="mk-form-control" required>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="mk-form-group">
+                    <label>Email <span>*</span></label>
+                    <input type="email" id="reg-email" class="mk-form-control" required>
+                </div>
+
+                <div class="mk-form-group">
+                    <label>Password <span>*</span></label>
+                    <input type="password" id="reg-password" class="mk-form-control" required>
+                </div>
+
+                <div class="mk-form-group">
+                    <label>Confirm Password <span>*</span></label>
+                    <input type="password" id="reg-repassword" class="mk-form-control" required>
+                </div>
+
+                <button type="submit" class="mk-btn-submit"
+                    style="width: 100%; border-radius: 5px; padding: 15px;">REGISTER</button>
+
+                <div class="mk-auth-links" style="margin-top: 20px;">
+                    <p>Already have an account? <a href="login.html">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('form-register').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const repassword = document.getElementById('reg-repassword').value;
+
+            if (password !== repassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            if (localStorage.getItem(email)) {
+                alert('This email is already registered!');
+                return;
+            }
+
+            const firstName = document.getElementById('reg-firstname').value;
+            const lastName = document.getElementById('reg-lastname').value;
+            const fullName = firstName + ' ' + lastName;
+
+            const user = { email: email, password: password, fullName: fullName };
+            localStorage.setItem(email, JSON.stringify(user));
+
+            alert('Registration successful! Please login.');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+
+</html>

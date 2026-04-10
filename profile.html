@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | LEGOSTORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="main-header" style="border-bottom: 1px solid #eaeaea;">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <h2 style="display: flex; align-items: center; color: #002366; font-size: 24px; margin: 0;">
+                        <img src="image/Heart-lego.ico" alt="Logo Icon"
+                            style="width: 28px; height: 28px; object-fit: contain; margin-right: 8px;">
+                        <span style="color: #e3000f;">LEGO</span>STORE
+                    </h2>
+                </a>
+            </div>
+            <a href="index.html" style="font-weight: bold; color: #0047AB;"><i class="fas fa-home"></i> Back to Home</a>
+        </div>
+    </header>
+
+    <main class="container profile-wrapper" style="margin-top: 50px; min-height: 60vh; padding-bottom: 50px;">
+        <div style="display: flex; gap: 40px;">
+
+            <div
+                style="flex: 1; background: #fff; border: 1px solid #eaeaea; border-radius: 8px; padding: 25px; height: fit-content; box-shadow: 0 5px 15px rgba(0,0,0,0.03);">
+                <div
+                    style="text-align: center; border-bottom: 1px solid #eee; padding-bottom: 25px; margin-bottom: 25px;">
+                    <div
+                        style="width: 80px; height: 80px; background: #ffebee; color: #e3000f; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 15px auto;">
+                        <i class="far fa-user"></i>
+                    </div>
+                    <h3 id="profile-name" style="color: #002366; margin:0;">Loading...</h3>
+                </div>
+                <ul class="profile-menu-list" style="list-style: none;">
+                    <li><a href="#" class="profile-menu-item active" onclick="showTab('orders')" id="menu-orders"><i
+                                class="fas fa-box"></i> Order History</a></li>
+                    <li><a href="#" class="profile-menu-item" onclick="showTab('wishlist')" id="menu-wishlist"><i
+                                class="fas fa-heart"></i> My Wishlist</a></li>
+                    <li style="border-top: 1px solid #eee; margin-top: 15px; padding-top: 15px;"><a href="#"
+                            id="btn-profile-logout" style="color: #777;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div style="flex: 3.5;">
+                <h1 style="color: #002366; margin-bottom: 30px; font-size: 26px;">Account Dashboard</h1>
+
+                <div id="tab-orders" class="profile-tab-content active">
+                    <h3 style="color: #002366; margin-bottom: 20px;">Your Order History</h3>
+                    <div id="orders-container"></div>
+                </div>
+
+                <div id="tab-wishlist" class="profile-tab-content">
+                    <h3 style="color: #002366; margin-bottom: 20px;">My Wishlist</h3>
+                    <div id="wishlist-container"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-col newsletter-col">
+                <div class="footer-logo">
+                    <h2 style="display: flex; align-items: center; margin: 0;">
+                        <img src="image/Heart-lego.ico" alt="Logo Icon"
+                            style="width: 28px; height: 28px; object-fit: contain; margin-right: 8px;">
+                        <span style="color: #e3000f; font-weight: bold;">LEGO</span><span
+                            style="color: #002366; font-weight: bold;">STORE</span>
+                    </h2>
+                </div>
+                <p style="margin-top: 15px;">Join now to receive the latest deals and useful information from Legostore.
+                </p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="button">Subscribe</button>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-list">
+                    <li><i class="fas fa-map-marker-alt"></i> 72 Le Thanh Ton, District 1, HCMC</li>
+                    <li><i class="fas fa-phone"></i> 1900 1234</li>
+                    <li><i class="fas fa-envelope"></i> support@legostore.com.vn</li>
+                    <li><i class="fas fa-clock"></i> Mon - Sat: 8:00 AM - 5:00 PM</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Information</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Payment Methods</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul class="footer-list">
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#" onclick="alert('Feature under development!'); return false;">Track Your Order</a>
+                    </li>
+                    <li><a href="#" onclick="alert('Feature under development!'); return false;">Store Locator</a></li>
+                    <li><a href="contact.html">Contact Support</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Legostore Official. All Rights Reserved. Business License No: 0309132354.</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .profile-menu-list li {
+            margin-bottom: 8px;
+        }
+
+        .profile-menu-item {
+            display: block;
+            padding: 12px 15px;
+            color: #555;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .profile-menu-item:hover {
+            background-color: #f9f9f9;
+            color: #e3000f;
+        }
+
+        .profile-menu-item.active {
+            background-color: #ffebee;
+            color: #e3000f;
+        }
+
+        .profile-menu-item i {
+            margin-right: 12px;
+        }
+
+        .profile-tab-content {
+            display: none;
+        }
+
+        .profile-tab-content.active {
+            display: block;
+        }
+
+        .wishlist-item {
+            display: flex;
+            gap: 15px;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        .wishlist-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .wishlist-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .wishlist-item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .wishlist-item-name {
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .wishlist-item-price {
+            color: #e3000f;
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+
+    <script src="data.js"></script>
+    <script>
+        const currentUser = localStorage.getItem('currentUser');
+        if (!currentUser) { window.location.href = 'login.html'; } else { document.getElementById('profile-name').innerText = currentUser; }
+        document.getElementById('btn-profile-logout').addEventListener('click', function (e) { e.preventDefault(); localStorage.removeItem('currentUser'); window.location.href = 'index.html'; });
+
+        // Chuyển Tab Orders / Wishlist
+        function showTab(tabName) {
+            document.querySelectorAll('.profile-tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.profile-menu-item').forEach(menu => menu.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            document.getElementById('menu-' + tabName).classList.add('active');
+        }
+
+        // Vẽ Lịch Sử Đơn Hàng
+        function renderOrderHistory() {
+            const ordersContainer = document.getElementById('orders-container');
+            const orderHistory = JSON.parse(localStorage.getItem('myOrders')) || [];
+            if (orderHistory.length === 0) { ordersContainer.innerHTML = "<div style='text-align:center; padding: 40px; background:#f9f9f9; border-radius:8px;'>You haven't placed any orders yet.</div>"; return; }
+            let html = '';
+            orderHistory.reverse().forEach(order => {
+                let orderTotal = 0; let itemsHtml = '';
+                order.items.forEach(cartItem => {
+                    const p = products.find(x => x.id === cartItem.id);
+                    if (p) { let itemTotal = p.price * cartItem.qty; orderTotal += itemTotal; itemsHtml += `<div style="display:flex; gap:10px; margin-bottom: 10px;"><img src="${p.image}" style="width:60px; height:60px; border-radius:5px;"><p style="margin:0; font-weight:bold; font-size:14px;">${p.name} (x${cartItem.qty})</p></div>`; }
+                });
+                html += `<div style="background:#fff; border:1px solid #ddd; padding:20px; border-radius: 8px; margin-bottom:20px;">
+                            <div style="display:flex; justify-content:space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px;">
+                                <span><strong>Order ID:</strong> <span style="color:#e3000f">${order.orderId}</span></span>
+                                <span><strong>Total:</strong> <span style="color:#e3000f; font-size:18px;">${orderTotal.toLocaleString('vi-VN')}₫</span></span>
+                            </div>
+                            ${itemsHtml}
+                         </div>`;
+            });
+            ordersContainer.innerHTML = html;
+        }
+
+        // Vẽ Wishlist
+        function renderWishlist() {
+            const wishlistContainer = document.getElementById('wishlist-container');
+            const wishlist = JSON.parse(localStorage.getItem('myWishlist')) || [];
+            if (wishlist.length === 0) {
+                wishlistContainer.innerHTML = "<div style='text-align:center; padding: 40px; background:#f9f9f9; border-radius:8px;'>You haven't added any products to your wishlist yet.</div>";
+                return;
+            }
+
+            let html = '';
+            wishlist.forEach(productId => {
+                const p = products.find(x => x.id === productId);
+                if (p) {
+                    html += `
+                        <div class="wishlist-item">
+                            <img src="${p.image}" alt="${p.name}">
+                            <div class="wishlist-item-info">
+                                <div>
+                                    <a href="product.html?id=${p.id}" class="wishlist-item-name">${p.name}</a>
+                                    <div class="wishlist-item-price">${p.price.toLocaleString('vi-VN')}₫</div>
+                                </div>
+                                <div style="display:flex; gap:10px; margin-top:10px;">
+                                    <a href="product.html?id=${p.id}" style="background:#0047AB; color:#fff; text-decoration:none; padding:8px 15px; font-size:12px; font-weight:bold; border-radius:4px;"><i class="fas fa-eye"></i> VIEW</a>
+                                    <button onclick="removeFromWishlist('${p.id}')" style="background:none; border:none; color:red; text-decoration:underline; font-size:12px; cursor:pointer;"><i class="fas fa-trash"></i> Remove</button>
+                                </div>
+                            </div>
+                        </div>`;
+                }
+            });
+            wishlistContainer.innerHTML = html;
+        }
+
+        // Xóa khỏi wishlist tại Profile
+        function removeFromWishlist(productId) {
+            if (confirm("Xóa sản phẩm này khỏi Wishlist?")) {
+                toggleWishlist(productId);
+                renderWishlist();
+            }
+        }
+
+        renderOrderHistory();
+        renderWishlist();
+    </script>
+</body>
+
+</html>

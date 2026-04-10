@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGO Toy World</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="container">
+            <span><i class="fas fa-truck"></i> Free nationwide shipping on orders over 500k</span>
+            <div class="topbar-links">
+                <a href="#" onclick="alert('The feature is under development!'); return false;">Store Locator</a>
+                <a href="#" onclick="alert('The feature is under development!'); return false;">Track Order</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <h2 style="display: flex; align-items: center; color: #002366; font-size: 24px; margin: 0;">
+                        <img src="image/Heart-lego.ico" alt="Logo Icon"
+                            style="width: 28px; height: 28px; object-fit: contain; margin-right: 8px;">
+                        <span style="color: #e3000f;">LEGO</span>STORE
+                    </h2>
+                </a>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="What toy are you looking for today?">
+                <button onclick="executeSearch()"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="header-actions">
+                <a href="login.html" class="action-item" id="user-account"
+                    style="text-decoration: none; color: inherit;">
+                    <i class="far fa-user"></i>
+                    <span id="user-name-display">Account</span>
+                </a>
+
+                <a href="#" class="action-item" id="btn-logout"
+                    style="display: none; text-decoration: none; color: #e3000f;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+
+                <a href="cart.html" class="action-item cart" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container" style="position: relative;">
+            <ul style="display: flex; flex-wrap: wrap;">
+                <li class="has-mega-menu">
+                    <a href="index.html"><i class="fas fa-bars"></i> CATEGORIES</a>
+                    <div class="mega-menu">
+                        <div class="mega-col mega-col-1">
+                            <ul class="mega-list">
+                                <li class="active"><a href="index.html"><i class="fas fa-cube"></i> BUILDING SETS</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mega-col mega-col-2">
+                            <h4 class="mega-title">AGE / THEME</h4>
+                            <ul class="mega-list">
+                                <li><a href="index.html?brand=LEGO CITY">LEGO City</a></li>
+                                <li><a href="index.html?brand=LEGO NINJAGO">LEGO Ninjago</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="index.html?category=new">NEW ARRIVALS <i class="fas fa-angle-down"
+                            style="font-size: 12px; margin-left: 5px;"></i></a>
+                    <ul class="simple-dropdown">
+                        <li><a href="index.html?category=new">New This Week</a></li>
+                        <li><a href="index.html?category=new">New This Month</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="index.html?category=hot">HOT DEALS</a></li>
+
+                <li>
+                    <a href="index.html">LEGO BRANDS <i class="fas fa-angle-down"
+                            style="font-size: 12px; margin-left: 5px;"></i></a>
+                    <ul class="simple-dropdown">
+                        <li><a href="index.html?brand=LEGO CITY">LEGO City</a></li>
+                        <li><a href="index.html?brand=LEGO NINJAGO">LEGO Ninjago</a></li>
+                        <li><a href="index.html?brand=LEGO TECHNIC">LEGO Technic</a></li>
+                        <li><a href="index.html?brand=LEGO FRIENDS">LEGO Friends</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="index.html?gender=Boy">BOYS TOYS</a></li>
+                <li><a href="index.html?gender=Girl">GIRLS TOYS</a></li>
+                <li><a href="index.html">EDUCATIONAL</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container slider-container">
+        <div class="slider-wrapper" id="slider-wrapper">
+            <img class="slide" src="image/banner 1.png" alt="Banner Khuyến Mãi 1">
+            <img class="slide" src="image/banner 2.png" alt="Banner Khuyến Mãi 2">
+            <img class="slide" src="image/banner 3.jpg" alt="Banner Khuyến Mãi 3">
+            <img class="slide" src="image/banner 4.jpg" alt="Banner Khuyến Mãi 4">
+            <img class="slide" src="image/banner 5.jpg" alt="Banner Khuyến Mãi 5">
+            <img class="slide" src="image/banner 6.png" alt="Banner Khuyến Mãi 6">
+            <img class="slide" src="image/banner 7.png" alt="Banner Khuyến Mãi 7">
+            <img class="slide" src="image/banner 8.png" alt="Banner Khuyến Mãi 8">
+        </div>
+
+        <button class="slider-btn prev-btn" id="prev-btn"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-btn next-btn" id="next-btn"><i class="fas fa-chevron-right"></i></button>
+
+        <div class="slider-dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+            <span class="dot" onclick="currentSlide(4)"></span>
+            <span class="dot" onclick="currentSlide(5)"></span>
+            <span class="dot" onclick="currentSlide(6)"></span>
+            <span class="dot" onclick="currentSlide(7)"></span>
+        </div>
+    </div>
+
+    <main class="container main-content">
+
+        <aside class="sidebar">
+            <div class="filter-group">
+                <h3 class="filter-title">Price (VND)</h3>
+                <ul class="filter-list">
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-price" data-min="0"
+                                data-max="200000" onchange="applyFilters()"><span class="checkmark"></span>Under
+                            200,000₫</label></li>
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-price" data-min="200000"
+                                data-max="500000" onchange="applyFilters()"><span class="checkmark"></span>200,000₫ -
+                            500,000₫</label></li>
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-price" data-min="500000"
+                                data-max="1000000" onchange="applyFilters()"><span class="checkmark"></span>500,000₫ -
+                            1,000,000₫</label></li>
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-price" data-min="1000000"
+                                data-max="2000000" onchange="applyFilters()"><span class="checkmark"></span>1,000,000₫ -
+                            2,000,000₫</label></li>
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-price" data-min="2000000"
+                                data-max="99999999" onchange="applyFilters()"><span class="checkmark"></span>Over
+                            2,000,000₫</label></li>
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <h3 class="filter-title">Age</h3>
+                <ul class="filter-list">
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-age" value="4+"
+                                onchange="applyFilters()"><span class="checkmark"></span>4+ years</label></li>
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-age" value="6+"
+                                onchange="applyFilters()"><span class="checkmark"></span>6+ years</label></li>
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-age" value="8+"
+                                onchange="applyFilters()"><span class="checkmark"></span>8+ years</label></li>
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-age" value="12+"
+                                onchange="applyFilters()"><span class="checkmark"></span>12+ years</label></li>
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-age" value="18+"
+                                onchange="applyFilters()"><span class="checkmark"></span>18+ years</label></li>
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <h3 class="filter-title">Gender</h3>
+                <ul class="filter-list">
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-gender" value="Boy"
+                                onchange="applyFilters()"><span class="checkmark"></span>Boy</label></li>
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-gender" value="Girl"
+                                onchange="applyFilters()"><span class="checkmark"></span>Girl</label></li>
+                    <li><label class="custom-checkbox"><input type="checkbox" class="filter-gender" value="Unisex"
+                                onchange="applyFilters()"><span class="checkmark"></span>Unisex</label></li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="products-area">
+            <div class="sort-bar">
+                <span id="product-count-display">Showing products</span>
+                <select id="sort-select" onchange="handleSort()">
+                    <option value="newest">Sort by: Newest</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="best-sellers">Best Sellers</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="home-product-list"></div>
+
+            <div id="pagination-container" class="pagination-container"></div>
+
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-col newsletter-col">
+                <div class="footer-logo">
+                    <h2 style="display: flex; align-items: center; margin: 0;">
+                        <img src="image/Heart-lego.ico" alt="Logo Icon"
+                            style="width: 28px; height: 28px; object-fit: contain; margin-right: 8px;">
+                        <span style="color: #e3000f; font-weight: bold;">LEGO</span><span
+                            style="color: #002366; font-weight: bold;">STORE</span>
+                    </h2>
+                </div>
+                <p style="margin-top: 15px;">Join now to receive the latest deals and useful information from Legostore.
+                </p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="button">Subscribe</button>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-list">
+                    <li><i class="fas fa-map-marker-alt"></i> 72 Le Thanh Ton, District 1, HCMC</li>
+                    <li><i class="fas fa-phone"></i> 1900 1234</li>
+                    <li><i class="fas fa-envelope"></i> support@legostore.com.vn</li>
+                    <li><i class="fas fa-clock"></i> Mon - Sat: 8:00 AM - 5:00 PM</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Information</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Payment Methods</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul class="footer-list">
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#" onclick="alert('Feature under development!'); return false;">Track Your Order</a>
+                    </li>
+                    <li><a href="#" onclick="alert('Feature under development!'); return false;">Store Locator</a></li>
+                    <li><a href="contact.html">Contact Support</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Legostore Official. All Rights Reserved. Business License No: 0309132354.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+
+    <script>
+        // 1. HỆ THỐNG LỌC TỪ MENU, LỌC TỪ SIDEBAR, SẮP XẾP VÀ PHÂN TRANG
+        const productListEl = document.getElementById('home-product-list');
+        const countDisplay = document.getElementById('product-count-display');
+        const paginationContainer = document.getElementById('pagination-container');
+        
+        // --- ĐỌC YÊU CẦU TỪ URL ---
+        const urlParams = new URLSearchParams(window.location.search);
+        const navBrand = urlParams.get('brand');
+        const navCategory = urlParams.get('category');
+        const navGender = urlParams.get('gender');
+        const navSearch = urlParams.get('search'); // THÊM BIẾN LẤY TỪ KHÓA TÌM KIẾM
+
+        let baseNavProducts = [...products]; 
+
+        // Kiểm tra xem khách đang muốn xem gì
+        if (navSearch) {
+            let kw = navSearch.toLowerCase();
+            // Lọc sản phẩm nếu tên hoặc hãng có chứa từ khóa
+            baseNavProducts = products.filter(p => p.name.toLowerCase().includes(kw) || p.brand.toLowerCase().includes(kw));
+        } else if (navBrand) {
+            baseNavProducts = products.filter(p => p.brand.toUpperCase() === navBrand.toUpperCase());
+        } else if (navCategory === 'new') {
+            baseNavProducts = products.slice(0, 16); 
+        } else if (navCategory === 'hot') {
+            baseNavProducts = products.filter(p => p.discount !== null); 
+        } else if (navGender) {
+            baseNavProducts = products.filter(p => p.specs.gender === navGender);
+        }
+
+        let currentProducts = [...baseNavProducts]; 
+        let currentPage = 1;
+        const itemsPerPage = 12; 
+
+        // Hàm vẽ sản phẩm ra màn hình
+        function renderProducts() {
+            let htmlContent = '';
+            let startIndex = (currentPage - 1) * itemsPerPage;
+            let endIndex = startIndex + itemsPerPage;
+            let displayedItems = currentProducts.slice(startIndex, endIndex);
+
+            if(displayedItems.length === 0) {
+                productListEl.innerHTML = "<h3 style='grid-column: 1/-1; text-align: center; color: red; margin-top: 50px;'>No products found! Try another keyword.</h3>";
+                paginationContainer.innerHTML = '';
+                countDisplay.innerText = "Showing 0 products";
+                return;
+            }
+
+            displayedItems.forEach(p => {
+                htmlContent += `
+                <div class="product-card">
+                    ${p.discount ? `<div class="discount-badge">${p.discount}</div>` : ''}
+                    <a href="product.html?id=${p.id}"><img src="${p.image}" alt="${p.name}"></a>
+                    <div class="product-info">
+                        <span class="brand">${p.brand}</span>
+                        <a href="product.html?id=${p.id}" style="text-decoration:none;">
+                            <h4 class="product-name">${p.name}</h4>
+                        </a>
+                        <div class="price-box">
+                            <span class="current-price">${p.price.toLocaleString('vi-VN')}₫</span>
+                            ${p.oldPrice ? `<span class="old-price">${p.oldPrice.toLocaleString('vi-VN')}₫</span>` : ''}
+                        </div>
+                        <button class="btn-add-cart" onclick="addToCart('${p.id}', 1)">ADD TO CART</button>
+                    </div>
+                </div>`;
+            });
+            
+            productListEl.innerHTML = htmlContent;
+            
+            // Cập nhật tên danh mục hoặc Hiển thị từ khóa tìm kiếm
+            let categoryName = navSearch ? `SEARCH RESULTS FOR: "${navSearch.toUpperCase()}"` : (navBrand || navGender || (navCategory === 'hot' ? "HOT DEALS" : (navCategory === 'new' ? "NEW ARRIVALS" : "ALL PRODUCTS")));
+            countDisplay.innerHTML = `<strong>${categoryName}</strong> - Showing ${startIndex + 1} - ${Math.min(endIndex, currentProducts.length)} of ${currentProducts.length} products`;
+            
+            renderPagination(); 
+        }
+
+        function renderPagination() {
+            let totalPages = Math.ceil(currentProducts.length / itemsPerPage);
+            let html = '';
+            if (totalPages > 1) {
+                html += `<button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left"></i></button>`;
+                for(let i = 1; i <= totalPages; i++) {
+                    html += `<button class="${currentPage === i ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+                }
+                html += `<button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}><i class="fas fa-chevron-right"></i></button>`;
+            }
+            paginationContainer.innerHTML = html;
+        }
+
+        function changePage(page) {
+            let totalPages = Math.ceil(currentProducts.length / itemsPerPage);
+            if(page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderProducts();
+                document.querySelector('.sort-bar').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Hàm lọc từ Sidebar bên trái
+        function applyFilters() {
+            let checkedPrices = Array.from(document.querySelectorAll('.filter-price:checked'));
+            let checkedAges = Array.from(document.querySelectorAll('.filter-age:checked')).map(cb => cb.value);
+            let checkedGenders = Array.from(document.querySelectorAll('.filter-gender:checked')).map(cb => cb.value);
+
+            let filtered = baseNavProducts.filter(p => {
+                let passPrice = true;
+                if (checkedPrices.length > 0) {
+                    passPrice = checkedPrices.some(cb => p.price >= parseInt(cb.dataset.min) && p.price <= parseInt(cb.dataset.max));
+                }
+                let passAge = true;
+                if (checkedAges.length > 0) {
+                    passAge = checkedAges.some(ageVal => p.specs.age.includes(ageVal));
+                }
+                let passGender = true;
+                if (checkedGenders.length > 0) {
+                    passGender = checkedGenders.includes(p.specs.gender);
+                }
+                return passPrice && passAge && passGender;
+            });
+
+            currentProducts = filtered;
+            currentPage = 1; 
+            handleSort();
+        }
+
+        function handleSort() {
+            const sortType = document.getElementById('sort-select').value;
+            if (sortType === 'newest') {
+                currentProducts.sort((a, b) => parseInt(a.id.replace('p', '')) - parseInt(b.id.replace('p', '')));
+            } else if (sortType === 'price-asc') {
+                currentProducts.sort((a, b) => a.price - b.price);
+            } else if (sortType === 'price-desc') {
+                currentProducts.sort((a, b) => b.price - a.price);
+            } else if (sortType === 'best-sellers') {
+                currentProducts.sort((a, b) => b.reviews - a.reviews);
+            }
+            renderProducts();
+        }
+
+        // Khởi chạy khi load trang
+        renderProducts();
+
+        // 2. Xử lý Đăng Nhập / Đăng Xuất
+        const currentUser = localStorage.getItem('currentUser');
+        if (currentUser) {
+            document.getElementById('user-name-display').innerText = 'Hi, ' + currentUser;
+            document.getElementById('user-account').href = 'profile.html';
+            document.getElementById('btn-logout').style.display = 'flex';
+        }
+
+        document.getElementById('btn-logout').addEventListener('click', function (e) {
+            e.preventDefault();
+            localStorage.removeItem('currentUser');
+            alert('Logged out successfully!');
+            window.location.reload();
+        });
+
+        // 3. Xử lý Banner Slider
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const wrapper = document.getElementById('slider-wrapper');
+        const totalSlides = slides.length;
+
+        function updateSlider() {
+            wrapper.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[currentSlideIndex].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index;
+            updateSlider();
+            resetTimer();
+        }
+
+        document.getElementById('next-btn').addEventListener('click', () => { nextSlide(); resetTimer(); });
+        document.getElementById('prev-btn').addEventListener('click', () => { prevSlide(); resetTimer(); });
+
+        let sliderTimer = setInterval(nextSlide, 4000);
+        function resetTimer() {
+            clearInterval(sliderTimer);
+            sliderTimer = setInterval(nextSlide, 4000);
+        }
+    </script>
+</body>
+
+</html>

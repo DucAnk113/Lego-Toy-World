@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail | LEGOSTORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="main-header" style="border-bottom: 1px solid #eaeaea;">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <h2 style="display: flex; align-items: center; color: #002366; font-size: 24px; margin: 0;">
+                        <img src="image/Heart-lego.ico" alt="Logo Icon"
+                            style="width: 28px; height: 28px; object-fit: contain; margin-right: 8px;">
+                        <span style="color: #e3000f;">LEGO</span>STORE
+                    </h2>
+                </a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="What toy are you looking for today?">
+                <button onclick="executeSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <a href="login.html" class="action-item" id="user-account"
+                    style="text-decoration: none; color: inherit;">
+                    <i class="far fa-user"></i><span id="user-name-display">Account</span>
+                </a>
+                <a href="cart.html" class="action-item cart" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-shopping-cart"></i><span>Cart</span>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul style="display: flex;">
+                <li><a href="index.html"><i class="fas fa-home"></i> HOME</a></li>
+                <li><a href="#" class="active">LEGO BRANDS</a></li>
+                <li><a href="#">NEW ARRIVALS</a></li>
+                <li><a href="#">HOT DEALS</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="breadcrumb container">
+        <a href="index.html">Home</a> > <a href="#">LEGO</a> > <span id="bread-name">Product</span>
+    </div>
+
+    <main class="container pd-wrapper">
+        <div class="pd-top">
+            <div class="pd-image-section">
+                <div class="pd-main-img-box">
+                    <div class="discount-badge" style="top: 15px; left: 15px; font-size: 16px; padding: 5px 10px;">
+                    </div>
+                    <img id="main-product-image" src="" alt="Product Image">
+                </div>
+                <div class="pd-thumbnails"></div>
+            </div>
+
+            <div class="pd-info-section">
+                <h1 class="pd-title">Loading Product... <i class="far fa-heart heart-icon" id="heart-btn"
+                        onclick="handleHeartClick()" style="cursor:pointer; transition:0.3s; margin-left: 15px;"></i>
+                </h1>
+
+                <div class="pd-meta"></div>
+
+                <div class="pd-price-box">
+                    <span class="pd-current-price">0₫</span>
+                    <span class="pd-old-price"></span>
+                </div>
+
+                <ul class="pd-benefits">
+                    <li><i class="fas fa-check"></i> Free standard shipping for orders over 500,000 ₫</li>
+                    <li><i class="fas fa-check"></i> Express delivery available for all products</li>
+                    <li><i class="fas fa-check"></i> Free returns within 3 days. <a href="#">See details</a></li>
+                </ul>
+
+                <div class="pd-actions">
+                    <div class="quantity-box">
+                        <span class="qty-label">Quantity</span>
+                        <div class="qty-controls">
+                            <button onclick="changeQty(-1)">-</button>
+                            <input type="text" id="qty-input" value="1" readonly>
+                            <button onclick="changeQty(1)">+</button>
+                        </div>
+                    </div>
+                    <button class="pd-btn-add" onclick="buyNow()">ADD TO CART</button>
+                </div>
+
+                <div class="pd-stock-box">
+                    <h4><i class="fas fa-store"></i> Expected store availability</h4>
+                    <div class="stock-list">
+                        <div class="stock-item">
+                            <strong>[HCM] LEGOSTORE District 1</strong> - <span style="color: green;">37
+                                available</span>
+                            <p>Vincom Center, 72 Le Thanh Ton, Ben Nghe Ward</p>
+                        </div>
+                        <div class="stock-item">
+                            <strong>[HN] LEGOSTORE Hoan Kiem</strong> - <span style="color: green;">12 available</span>
+                            <p>Trang Tien Plaza, 24 Hai Ba Trung, Trang Tien Ward</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pd-guarantees">
+            <div class="guarantee-item"><i class="fas fa-check-circle"></i>
+                <p>100% Genuine Products</p>
+            </div>
+            <div class="guarantee-item"><i class="fas fa-shield-alt"></i>
+                <p>Safe material for kids</p>
+            </div>
+            <div class="guarantee-item"><i class="fas fa-truck"></i>
+                <p>Free delivery over 500K</p>
+            </div>
+            <div class="guarantee-item"><i class="fas fa-clock"></i>
+                <p>Fast 4-hour delivery</p>
+            </div>
+        </div>
+
+        <div class="pd-tabs-section">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="openTab('specs')">Product Information</button>
+                <button class="tab-btn" onclick="openTab('desc')">Product Description</button>
+            </div>
+            <div class="tab-content active" id="specs">
+                <table class="spec-table"></table>
+            </div>
+            <div class="tab-content" id="desc"></div>
+        </div>
+
+        <div class="pd-reviews">
+            <h3>Product Ratings</h3>
+            <div class="rating-summary-box">
+                <div class="rating-score">
+                    <h2>0.0</h2>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>0 reviews</p>
+                </div>
+                <div class="rating-bars">
+                    <div class="bar-row"><span>5 <i class="fas fa-star"></i></span>
+                        <div class="bar-outer">
+                            <div class="bar-inner" style="width: 100%;"></div>
+                        </div><span>1</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-list">
+                <div class="review-item">
+                    <div class="reviewer-info">
+                        <div class="avatar">AK</div><strong>Aly Khôi</strong> <span class="date">01/08/2026</span>
+                    </div>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>Great product, fast shipping, fully sealed box. My kid loves it!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-col newsletter-col">
+                <div class="footer-logo">
+                    <h2 style="display: flex; align-items: center; margin: 0;">
+                        <img src="image/Heart-lego.ico" alt="Logo Icon"
+                            style="width: 28px; height: 28px; object-fit: contain; margin-right: 8px;">
+                        <span style="color: #e3000f; font-weight: bold;">LEGO</span><span
+                            style="color: #002366; font-weight: bold;">STORE</span>
+                    </h2>
+                </div>
+                <p style="margin-top: 15px;">Join now to receive the latest deals and useful information from Legostore.
+                </p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="button">Subscribe</button>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-list">
+                    <li><i class="fas fa-map-marker-alt"></i> 72 Le Thanh Ton, District 1, HCMC</li>
+                    <li><i class="fas fa-phone"></i> 1900 1234</li>
+                    <li><i class="fas fa-envelope"></i> support@legostore.com.vn</li>
+                    <li><i class="fas fa-clock"></i> Mon - Sat: 8:00 AM - 5:00 PM</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Information</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Payment Methods</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul class="footer-list">
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#" onclick="alert('Feature under development!'); return false;">Track Your Order</a>
+                    </li>
+                    <li><a href="#" onclick="alert('Feature under development!'); return false;">Store Locator</a></li>
+                    <li><a href="contact.html">Contact Support</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Legostore Official. All Rights Reserved. Business License No: 0309132354.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+
+    <script>
+        // 1. SỬA LINK PROFILE
+        const currentUser = localStorage.getItem('currentUser');
+        if (currentUser) {
+            document.getElementById('user-name-display').innerText = 'Hi, ' + currentUser;
+            document.getElementById('user-account').href = 'profile.html'; // Đã sửa thành profile.html
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id') || 'p1';
+
+        const product = products.find(p => p.id === productId);
+
+        if (product) {
+            document.title = product.name + " | LEGOSTORE";
+            document.getElementById('bread-name').innerText = product.name;
+
+            // 2. SỬA HTML CỦA TRÁI TIM (Thêm id và onclick)
+            document.querySelector('.pd-title').innerHTML = `${product.name} <i class="far fa-heart heart-icon" id="heart-btn" onclick="handleHeartClick()" style="cursor:pointer; transition:0.3s; margin-left: 15px;"></i>`;
+
+            document.querySelector('.pd-meta').innerHTML = `<span>Brand: <strong>${product.brand}</strong></span><span>SKU: ${product.id}</span>`;
+            document.querySelector('.pd-current-price').innerText = product.price.toLocaleString('vi-VN') + '₫';
+
+            if (product.oldPrice) {
+                document.querySelector('.pd-old-price').innerText = product.oldPrice.toLocaleString('vi-VN') + '₫';
+                let badge = document.querySelector('.pd-main-img-box .discount-badge');
+                if (badge) badge.innerText = product.discount;
+            } else {
+                let oldPriceEl = document.querySelector('.pd-old-price');
+                let badgeEl = document.querySelector('.pd-main-img-box .discount-badge');
+                if (oldPriceEl) oldPriceEl.style.display = 'none';
+                if (badgeEl) badgeEl.style.display = 'none';
+            }
+
+            document.getElementById('main-product-image').src = product.image;
+            let thumbsHtml = '';
+            product.thumbnails.forEach((img, index) => {
+                thumbsHtml += `<img class="thumb-img ${index === 0 ? 'active' : ''}" src="${img}" onclick="changeImage(this)">`;
+            });
+            document.querySelector('.pd-thumbnails').innerHTML = thumbsHtml;
+
+            document.getElementById('desc').innerHTML = `<p>${product.desc}</p>`;
+
+            document.querySelector('.spec-table').innerHTML = `
+                <tr><td>Theme</td><td>${product.brand}</td></tr>
+                <tr><td>Age</td><td>${product.specs.age}</td></tr>
+                <tr><td>Gender</td><td>${product.specs.gender}</td></tr>
+                <tr><td>Pieces</td><td>${product.specs.pieces}</td></tr>
+                <tr><td>Origin</td><td>${product.specs.origin}</td></tr>
+            `;
+
+            document.querySelector('.rating-score h2').innerText = product.rating;
+            document.querySelector('.rating-score p').innerText = `${product.reviews} reviews`;
+
+            // --- XỬ LÝ BIỂU TƯỢNG TRÁI TIM ---
+            const heartBtn = document.getElementById('heart-btn');
+
+            // Kiểm tra xem món này đã được thả tim từ trước chưa
+            if (isInWishlist(product.id)) {
+                heartBtn.classList.remove('far'); // Bỏ tim rỗng
+                heartBtn.classList.add('fas');    // Thêm tim đặc
+                heartBtn.style.color = '#e3000f'; // Đổi màu đỏ
+            }
+
+            // Hàm xử lý khi khách click vào trái tim
+            window.handleHeartClick = function () {
+                toggleWishlist(product.id);
+                // Đổi giao diện trái tim ngay lập tức
+                if (heartBtn.classList.contains('far')) {
+                    heartBtn.classList.remove('far');
+                    heartBtn.classList.add('fas');
+                    heartBtn.style.color = '#e3000f';
+                } else {
+                    heartBtn.classList.remove('fas');
+                    heartBtn.classList.add('far');
+                    heartBtn.style.color = '#ccc';
+                }
+            }
+        }
+
+        function changeImage(element) {
+            document.getElementById('main-product-image').src = element.src;
+            document.querySelectorAll('.thumb-img').forEach(thumb => thumb.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function changeQty(amount) {
+            let input = document.getElementById('qty-input');
+            let val = parseInt(input.value) + amount;
+            if (val >= 1 && val <= 10) input.value = val;
+        }
+
+        function buyNow() {
+            let qty = parseInt(document.getElementById('qty-input').value);
+            addToCart(product.id, qty);
+        }
+
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

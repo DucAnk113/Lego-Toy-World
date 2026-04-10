@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | LEGOSTORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="main-header" style="border-bottom: 1px solid #eaeaea;">
+        <div class="container header-container" style="justify-content: center;">
+            <div class="logo">
+                <h2 style="display: flex; align-items: center; color: #002366; font-size: 24px; margin: 0;">
+                    <img src="image/Heart-lego.ico" alt="Logo Icon"
+                        style="width: 28px; height: 28px; object-fit: contain; margin-right: 8px;">
+                    <span style="color: #e3000f;">LEGO</span>STORE
+                </h2>
+            </div>
+        </div>
+    </header>
+
+    <main class="mk-auth-wrapper">
+        <div class="mk-auth-container">
+            <h1 class="mk-auth-title">Login</h1>
+
+            <form id="form-login">
+                <div class="mk-form-group">
+                    <label>Email <span>*</span></label>
+                    <input type="email" id="login-email" class="mk-form-control" required>
+                </div>
+
+                <div class="mk-form-group">
+                    <label>Password <span>*</span></label>
+                    <input type="password" id="login-password" class="mk-form-control" required>
+                    <i class="fas fa-eye-slash mk-password-icon" id="toggle-password"></i>
+                </div>
+
+                <button type="submit" class="mk-btn-submit">LOGIN</button>
+
+                <div class="mk-auth-links">
+                    <a href="#" id="forgot-password" style="color: #002366; font-weight: normal;">Forgot password?</a>
+                    <p style="margin-top: 20px;">Don't have an account? <a href="register.html">Register here</a></p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const togglePassword = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('login-password');
+
+        togglePassword.addEventListener('click', function () {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        document.getElementById('forgot-password').addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const emailToReset = prompt("Please enter your registered Email:");
+
+            if (emailToReset) {
+                const userString = localStorage.getItem(emailToReset);
+
+                if (userString) {
+                    const user = JSON.parse(userString);
+
+                    alert("✅ Valid account!\n\nYour password is: " + user.password + "\n\n(Note: This message only appears in the demo version)");
+                } else {
+                    alert("❌ Error: This email is not registered in our system!");
+                }
+            }
+        });
+
+        document.getElementById('form-login').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const userString = localStorage.getItem(email);
+            if (userString) {
+                const user = JSON.parse(userString);
+                if (user.password === password) {
+                    alert('Login successful!');
+                    localStorage.setItem('currentUser', user.fullName || user.email);
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Incorrect password!');
+                }
+            } else {
+                alert('Account does not exist!');
+            }
+        });
+    </script>
+</body>
+
+</html>
